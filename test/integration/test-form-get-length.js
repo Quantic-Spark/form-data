@@ -33,7 +33,7 @@ var util = require('util');
 
 (function testBuffer() {
   var FIELD = 'my_field';
-  var VALUE = new Buffer(23);
+  var VALUE = Buffer.alloc(23);
 
   var form = new FormData();
   form.append(FIELD, VALUE);
@@ -57,7 +57,7 @@ var util = require('util');
     },
     {
       name: 'my_buffer',
-      value: new Buffer('123')
+      value: Buffer.from('123')
     },
     {
       name: 'my_txt',
@@ -115,7 +115,8 @@ var util = require('util');
   // expectedLength += form._overheadLength + form._lastBoundary().length;
 
   // there is no way to determine the length of this readable stream.
-  var callback = fake.callback(arguments.callee.name + '-getLength'); // eslint-disable-line no-restricted-properties
-  fake.expectAnytime(callback, ['Unknown stream', undefined]);
-  form.getLength(function (err, len) { callback(err, len); });
+  form.getLength(function (err) {
+    assert.ok(err instanceof Error);
+    assert.strictEqual(err.message, 'Unknown stream');
+  });
 }());

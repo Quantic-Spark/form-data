@@ -19,7 +19,7 @@ var util = require('util');
     },
     {
       name: 'my_buffer',
-      value: new Buffer('123')
+      value: Buffer.from('123')
     }
   ];
 
@@ -49,7 +49,7 @@ var util = require('util');
     },
     {
       name: 'my_buffer',
-      value: new Buffer('123')
+      value: Buffer.from('123')
     },
     {
       name: 'my_image',

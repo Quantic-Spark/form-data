@@ -15,7 +15,12 @@ if (!fs.existsSync(common.dir.tmp)) {
 module.exports = function (callback) {
   // create http server
   var httpServer = http.createServer(function (req, res) {
-    var target = path.join(common.dir.fixture, req.url);
+    var target = path.resolve(common.dir.fixture, '.' + req.url);
+    if (target.indexOf(common.dir.fixture) !== 0) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return;
+    }
     var stat = fs.statSync(target);
 
     res.writeHead(200, {
